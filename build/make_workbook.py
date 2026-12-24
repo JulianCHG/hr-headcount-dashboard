@@ -185,7 +185,7 @@ def raw_sheet(name, people, cols):
         for j, c in enumerate(cols, 1):
             cell = ws.cell(i, j, vals.get(c))
             if isinstance(vals.get(c), D): cell.number_format = DATEF
-    widths(ws, [{'Name': 24, 'Remarks': 28, 'Role': 20}.get(c, 12) for c in cols])
+    widths(ws, [{'Name': 24, 'Remarks': 28, 'Role': 20, 'Hire Date': 16, 'Last Day': 16}.get(c, 12) for c in cols])
     ws.freeze_panes = 'A2'
     return ws
 raw_sheet('Production', prod, ['Emp ID', 'Name', 'Line', 'Role', 'Shift', 'Hire Date', 'Last Day', 'Remarks'])
@@ -196,7 +196,7 @@ for i, r in enumerate(idl, 2):
     for j, v in enumerate([r['id'], r['name'], r['dept'], r['pos'], as_pasted(r['hire'], i), as_pasted(r['last'], i + 1)], 1):
         c = il.cell(i, j, v)
         if isinstance(v, D): c.number_format = DATEF
-widths(il, [12, 24, 14, 22, 14, 14]); il.freeze_panes = 'A2'
+widths(il, [12, 24, 14, 22, 16, 16]); il.freeze_panes = 'A2'
 
 # --- Date memory ---
 dm = wb.create_sheet('Date memory'); title(dm, 'Date memory', 'Start dates already confirmed (e.g. against payroll). A new paste whose date is the same day and month swapped is flagged.')
@@ -263,7 +263,7 @@ for row in range(2, END + 1):
     cb[f'W{row}'] = f'=IF(AND(M{row}="Pending",OR(A{row}="IDL list",L{row}="DL")),1,0)'
     cb[f'X{row}'] = f'=IF(W{row}=1,SUM(W$2:W{row}),"")'
     for col in 'RSV': cb[f'{col}{row}'].number_format = DATEF
-widths(cb, [11, 10, 22, 12, 20, 6, 22, 14, 14, 13, 13, 8, 11, 9, 9, 9, 7, 13, 13, 36, 8, 13, 7, 7])
+widths(cb, [11, 10, 22, 12, 20, 6, 22, 14, 14, 15, 15, 8, 11, 9, 9, 9, 7, 15, 15, 36, 8, 15, 7, 7])
 cb.freeze_panes = 'C2'
 CR = f'Combined!$A$2:$A${END}'
 def col(c): return f'Combined!${c}$2:${c}${END}'
